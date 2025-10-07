@@ -1,0 +1,40 @@
+{
+  "name": "accounting-app",
+  "version": "1.0.0",
+  "description": "Accounting desktop + web application",
+  "author": "Mohamed Hassan",
+  "main": "electron/main.mjs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    
+  "desktop:dev": "concurrently -k \"pnpm dev\" \"wait-on http://localhost:8080 && cross-env ELECTRON_START_URL=http://localhost:8080 electron .\"",
+  "desktop:build": "electron-builder --win --x64"
+
+ },
+  "build": {
+    "appId": "com.mh.accountingapp",
+    "productName": "Accounting App",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "electron": "^38.2.1",
+    "electron-builder": "^25.1.8",
+    "concurrently": "^8.2.0",
+    "wait-on": "^7.2.0",
+    "cross-env": "^7.0.3"
+  },
+  "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
+}
